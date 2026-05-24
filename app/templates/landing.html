@@ -1,0 +1,1226 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+
+<head>
+    <meta name="google-adsense-account" content="ca-pub-6546135271987768">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>CareStance | AI Career Counselling Platform</title>
+    <link rel="icon" type="image/webp" href="/static/images/image.webp">
+    <meta name="description"
+        content="AI-powered career clarity for students and a management platform for top counsellors.">
+
+    <!-- CRITICAL: Preload LCP hero image so browser fetches it immediately -->
+    <link rel="preload" as="image" href="/static/images/hero.webp" type="image/webp" fetchpriority="high">
+
+    <!-- DNS Prefetch for third-party resources -->
+    <link rel="dns-prefetch" href="//fonts.googleapis.com">
+    <link rel="dns-prefetch" href="//fonts.gstatic.com">
+    <link rel="dns-prefetch" href="//cdnjs.cloudflare.com">
+    <link rel="dns-prefetch" href="//unpkg.com">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet" media="print" onload="this.media='all'">
+    <noscript>
+        <link
+            href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+            rel="stylesheet">
+    </noscript>
+
+    <!-- Font Awesome: non-blocking -->
+    <link rel="preload" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" as="style"
+        onload="this.onload=null;this.rel='stylesheet'">
+    <noscript>
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    </noscript>
+
+    <!-- AOS CSS: non-blocking -->
+    <link rel="preload" href="https://unpkg.com/aos@2.3.1/dist/aos.css" as="style"
+        onload="this.onload=null;this.rel='stylesheet'">
+    <noscript>
+        <link rel="stylesheet" href="https://unpkg.com/aos@2.3.1/dist/aos.css">
+    </noscript>
+
+    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+
+    <style>
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        :root {
+            --bg-deep: #fefcf5;
+            --bg-soft: #fffaf2;
+            --bg-card: #ffffff;
+            --surface-muted: #f7f3eb;
+            --primary: #0b3b3c;
+            --primary-light: #1b5e5f;
+            --primary-soft: #d9f0ef;
+            --secondary: #d97706;
+            --accent-amber: #f59e0b;
+            --text-main: #1f2c2e;
+            --text-muted: #5c6e6b;
+            --text-light: #8fa3a0;
+            --border-light: #e9e2d4;
+            --border-soft: #f0e9de;
+            --shadow-sm: 0 12px 30px rgba(0, 0, 0, 0.03), 0 2px 4px rgba(0, 0, 0, 0.02);
+            --shadow-md: 0 20px 35px -12px rgba(0, 0, 0, 0.05);
+            --shadow-lg: 0 30px 50px -18px rgba(0, 0, 0, 0.08);
+            --gradient-primary: linear-gradient(135deg, #0b3b3c 0%, #1b5e5f 100%);
+            --gradient-warm: linear-gradient(135deg, #d97706 0%, #f59e0b 100%);
+        }
+
+        body {
+            background: var(--bg-deep);
+            color: var(--text-main);
+            font-family: 'Inter', sans-serif;
+            font-size: 16px;
+            line-height: 1.5;
+            overflow-x: hidden;
+        }
+
+        .font-display {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+
+        .text-gradient {
+            background: linear-gradient(120deg, #0b3b3c 0%, #2b7a6e 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* enhanced glass + responsive helpers */
+        .glass {
+            background: rgba(255, 255, 245, 0.92);
+            -webkit-backdrop-filter: blur(12px);
+            backdrop-filter: blur(12px);
+            border: 1px solid var(--border-light);
+        }
+
+        .glass-strong {
+            background: rgba(254, 252, 245, 0.96);
+            -webkit-backdrop-filter: blur(18px);
+            backdrop-filter: blur(18px);
+            border-bottom: 1px solid var(--border-light);
+        }
+
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--bg-soft);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5c3;
+            border-radius: 10px;
+        }
+
+        /* buttons */
+        .btn-primary {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.6rem;
+            background: var(--gradient-primary);
+            color: white;
+            padding: 0.85rem 2rem;
+            border-radius: 2rem;
+            font-weight: 600;
+            font-size: 0.95rem;
+            text-decoration: none;
+            box-shadow: 0 6px 14px rgba(11, 59, 60, 0.2);
+            transition: all 0.25s ease;
+            border: none;
+            cursor: pointer;
+            white-space: nowrap;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 24px rgba(11, 59, 60, 0.25);
+        }
+
+        .btn-secondary {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.6rem;
+            background: white;
+            color: var(--primary);
+            padding: 0.85rem 2rem;
+            border-radius: 2rem;
+            font-weight: 600;
+            font-size: 0.95rem;
+            text-decoration: none;
+            border: 1px solid var(--border-light);
+            transition: all 0.2s;
+        }
+
+        .btn-secondary:hover {
+            background: var(--primary-soft);
+            border-color: var(--primary-light);
+        }
+
+        .btn-outline {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.6rem;
+            background: transparent;
+            color: var(--primary);
+            padding: 0.8rem 1.8rem;
+            border-radius: 2rem;
+            font-weight: 600;
+            border: 1px solid var(--primary-light);
+            transition: all 0.2s;
+        }
+
+        .btn-outline:hover {
+            background: var(--primary-soft);
+            border-color: var(--primary);
+        }
+
+        /* navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 100;
+            transition: all 0.3s;
+            padding: 1.2rem 0;
+        }
+
+        nav.scrolled {
+            padding: 0.7rem 0;
+        }
+
+        .nav-inner {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .nav-logo {
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            text-decoration: none;
+        }
+
+        .nav-logo img {
+            width: auto;
+            height: 38px;
+            object-fit: contain;
+            filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.05));
+        }
+
+        .nav-logo-text {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 1.35rem;
+            font-weight: 800;
+            color: var(--primary);
+            letter-spacing: -0.02em;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        .btn-nav-cta {
+            background: var(--gradient-primary);
+            color: white !important;
+            padding: 0.5rem 1.4rem;
+            border-radius: 2rem;
+            font-weight: 600 !important;
+        }
+
+        .nav-logout {
+            color: var(--text-muted);
+            opacity: 0.8;
+            font-size: 0.9rem;
+        }
+
+        .mobile-toggle {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            color: var(--primary);
+            cursor: pointer;
+            width: 44px;
+            height: 44px;
+            align-items: center;
+            justify-content: center;
+            border-radius: 2rem;
+        }
+
+        .mobile-menu {
+            display: none;
+            flex-direction: column;
+            background: white;
+            padding: 1.5rem;
+            border-top: 1px solid var(--border-light);
+        }
+
+        .mobile-menu.open {
+            display: flex;
+        }
+
+        .mobile-menu a {
+            padding: 0.8rem 0;
+            color: var(--text-main);
+            text-decoration: none;
+            border-bottom: 1px solid var(--border-light);
+        }
+
+        .btn-mobile-cta {
+            background: var(--gradient-primary);
+            color: white !important;
+            text-align: center;
+            border-radius: 2rem;
+            margin-top: 1rem;
+            padding: 0.8rem !important;
+        }
+
+        /* container */
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+        }
+
+        section {
+            position: relative;
+        }
+
+        /* hero */
+        .hero {
+            min-height: 100svh;
+            display: flex;
+            align-items: center;
+            padding: 7rem 0 5rem;
+            background: radial-gradient(circle at 10% 20%, rgba(11, 59, 60, 0.02) 0%, rgba(255, 250, 240, 0) 80%);
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: var(--primary-soft);
+            padding: 0.3rem 1rem;
+            border-radius: 40px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 1.5rem;
+        }
+
+        .hero-title {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: clamp(2.2rem, 5vw, 4.2rem);
+            font-weight: 800;
+            line-height: 1.1;
+            letter-spacing: -0.02em;
+            color: var(--text-main);
+            margin-bottom: 1.5rem;
+        }
+
+        .hero-desc {
+            font-size: 1rem;
+            color: var(--text-muted);
+            max-width: 480px;
+            margin-bottom: 2rem;
+            line-height: 1.6;
+        }
+
+        .hero-card {
+            border-radius: 2rem;
+            overflow: hidden;
+            box-shadow: var(--shadow-lg);
+            border: 1px solid var(--border-light);
+            transition: transform 0.3s;
+        }
+
+        .hero-card img {
+            width: 100%;
+            height: auto;
+            min-height: 300px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .hero-visual {
+            position: relative;
+        }
+
+        .float-chip {
+            position: absolute;
+            background: white;
+            border-radius: 1.2rem;
+            padding: 0.7rem 1.2rem;
+            box-shadow: var(--shadow-md);
+            border: 1px solid var(--border-light);
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            backdrop-filter: blur(4px);
+        }
+
+        .float-chip-1 {
+            left: -1rem;
+            top: 1.5rem;
+        }
+
+        .float-chip-2 {
+            right: -1rem;
+            bottom: 1.5rem;
+        }
+
+        /* hero entry animation (replacing AOS to avoid FOUC/LCP delay) */
+        @keyframes hero-fade-up {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero-text-col {
+            animation: hero-fade-up 0.8s ease-out forwards;
+        }
+
+        .hero-visual {
+            animation: hero-fade-up 0.8s ease-out 0.2s forwards;
+            opacity: 0;
+            /* Wait for animation */
+        }
+
+        /* marquee */
+        .marquee-section {
+            padding: 2rem 0;
+            border-top: 1px solid var(--border-light);
+            border-bottom: 1px solid var(--border-light);
+            background: var(--bg-soft);
+            overflow: hidden;
+        }
+
+        .marquee-track {
+            display: flex;
+            animation: scroll-x 22s linear infinite;
+            width: max-content;
+        }
+
+        @keyframes scroll-x {
+            from {
+                transform: translateX(0);
+            }
+
+            to {
+                transform: translateX(-50%);
+            }
+        }
+
+        .marquee-item {
+            padding: 0 2rem;
+            font-weight: 600;
+            color: var(--text-light);
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            white-space: nowrap;
+        }
+
+        /* bento grid - fully responsive */
+        .bento-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1.5rem;
+            margin-top: 3rem;
+        }
+
+        .bento-card {
+            background: white;
+            border-radius: 1.75rem;
+            padding: 1.8rem;
+            border: 1px solid var(--border-light);
+            transition: all 0.25s;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .bento-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-md);
+            border-color: var(--primary-soft);
+        }
+
+        .bento-1 {
+            grid-column: span 2;
+            grid-row: span 2;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .bento-2 {
+            grid-column: span 2;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .bento-icon {
+            width: 52px;
+            height: 52px;
+            background: var(--primary-soft);
+            border-radius: 1.2rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary);
+            font-size: 1.4rem;
+            margin-bottom: 1.2rem;
+        }
+
+        .stat-number {
+            font-size: 2.6rem;
+            font-weight: 800;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            color: var(--primary);
+        }
+
+        .progress-bar {
+            background: #e2e0d6;
+            border-radius: 40px;
+            height: 6px;
+            margin: 0.75rem 0;
+        }
+
+        .progress-fill {
+            background: var(--secondary);
+            border-radius: 40px;
+            height: 100%;
+            width: 98%;
+        }
+
+        .free-badge {
+            background: var(--accent-amber);
+            color: white;
+            font-size: 0.7rem;
+            font-weight: 700;
+            padding: 0.2rem 0.7rem;
+            border-radius: 40px;
+            display: inline-block;
+            margin-top: 0.8rem;
+        }
+
+        /* counsellors section */
+        .counsellors-section {
+            background: var(--bg-soft);
+            padding: 5rem 0;
+        }
+
+        .counsellors-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+        }
+
+        .dashboard-inner {
+            background: white;
+            border-radius: 1.75rem;
+            padding: 1.8rem;
+            box-shadow: var(--shadow-md);
+            border: 1px solid var(--border-light);
+        }
+
+        .session-card {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem;
+            background: var(--bg-soft);
+            border-radius: 1.2rem;
+            margin-bottom: 1rem;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .feature-list {
+            list-style: none;
+            margin: 1.5rem 0;
+        }
+
+        .feature-list li {
+            display: flex;
+            gap: 0.8rem;
+            align-items: center;
+            padding: 0.6rem 0;
+            border-bottom: 1px solid var(--border-light);
+            color: var(--text-muted);
+        }
+
+        /* steps grid */
+        .steps-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .step-card {
+            background: white;
+            border-radius: 1.75rem;
+            padding: 2rem;
+            border: 1px solid var(--border-light);
+            transition: all 0.25s;
+        }
+
+        .step-number {
+            font-size: 3rem;
+            font-weight: 800;
+            color: var(--primary-soft);
+            font-family: monospace;
+        }
+
+        /* FAQ */
+        .faq-section {
+            background: var(--bg-deep);
+            padding: 5rem 0;
+        }
+
+        .faq-item {
+            background: white;
+            border-radius: 1.25rem;
+            border: 1px solid var(--border-light);
+            margin-bottom: 1rem;
+            overflow: hidden;
+        }
+
+        .faq-trigger {
+            width: 100%;
+            padding: 1.2rem 1.5rem;
+            background: none;
+            border: none;
+            display: flex;
+            justify-content: space-between;
+            font-weight: 600;
+            cursor: pointer;
+            font-size: 1rem;
+            color: var(--text-main);
+            text-align: left;
+        }
+
+        .faq-body {
+            max-height: 0;
+            overflow: hidden;
+            transition: 0.3s ease;
+        }
+
+        .faq-body.open {
+            max-height: 220px;
+        }
+
+        .faq-body-inner {
+            padding: 0 1.5rem 1.5rem;
+            color: var(--text-muted);
+        }
+
+        /* cta */
+        .cta-card {
+            background: var(--gradient-primary);
+            border-radius: 2.5rem;
+            padding: 3.5rem 2rem;
+            text-align: center;
+            color: white;
+        }
+
+        /* footer */
+        footer {
+            background: #1f2c2e;
+            color: #ccc;
+            padding: 4rem 0 2rem;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 1.5fr 1fr 1fr 1fr;
+            gap: 2rem;
+        }
+
+        .footer-logo-text {
+            font-weight: 800;
+            color: white;
+        }
+
+        .social-btn {
+            background: rgba(255, 255, 255, 0.1);
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            transition: 0.2s;
+        }
+
+        /* responsive overhauls: padding, text boxes, spacing */
+        @media (max-width: 1024px) {
+            .bento-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 1.25rem;
+            }
+
+            .bento-1 {
+                grid-column: span 2;
+            }
+
+            .bento-2 {
+                grid-column: span 2;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .mobile-toggle {
+                display: flex;
+            }
+
+            .hero {
+                padding: 6rem 0 3rem;
+            }
+
+            .hero-grid {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+                text-align: center;
+            }
+
+            .hero-desc {
+                margin-left: auto;
+                margin-right: auto;
+            }
+
+            .hero-actions {
+                justify-content: center;
+            }
+
+            .hero-social-proof {
+                justify-content: center;
+            }
+
+            .float-chip-1,
+            .float-chip-2 {
+                transform: scale(0.85);
+            }
+
+            .float-chip-1 {
+                left: -0.5rem;
+                top: 0rem;
+            }
+
+            .float-chip-2 {
+                right: -0.5rem;
+                bottom: 0rem;
+            }
+
+            .bento-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .bento-1,
+            .bento-2 {
+                grid-column: span 1;
+            }
+
+            .bento-2 {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .steps-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .counsellors-grid {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .container {
+                padding: 0 1.25rem;
+            }
+
+            .btn-primary,
+            .btn-secondary {
+                white-space: normal;
+                padding: 0.7rem 1.5rem;
+            }
+
+            .cta-card {
+                padding: 2.5rem 1.5rem;
+            }
+
+            .section-title {
+                font-size: 1.8rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero-title {
+                font-size: 1.9rem;
+            }
+
+            .hero-actions {
+                flex-direction: column;
+                width: 100%;
+            }
+
+            .btn-primary,
+            .btn-secondary,
+            .btn-outline {
+                width: 100%;
+                justify-content: center;
+            }
+
+            .float-chip {
+                padding: 0.4rem 0.9rem;
+            }
+
+            .float-chip-1 {
+                left: -0.2rem;
+                top: -0.5rem;
+            }
+
+            .float-chip-2 {
+                right: -0.2rem;
+                bottom: 0rem;
+            }
+
+            .bento-card {
+                padding: 1.3rem;
+            }
+
+            .faq-trigger {
+                padding: 1rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav id="main-nav" class="glass-strong">
+        <div class="nav-inner">
+            <a href="#" class="nav-logo">
+                <picture>
+                    <source srcset="/static/images/image.webp" type="image/webp">
+                    <img src="/static/images/image.png" alt="CareStance Logo" width="38" height="38">
+                </picture>
+                <span class="nav-logo-text">CareStance</span>
+            </a>
+            <div class="nav-links">
+                <a href="#students">For Students</a>
+                <a href="#counsellors">For Counsellors</a>
+                <a href="#how-it-works">How it Works</a>
+                <a href="/static/manuals/CareStance_User_Manual.pdf" target="_blank">User Manual</a>
+                {% if user %}
+                <a href="/dashboard">Dashboard</a>
+                <a href="/logout" class="nav-logout">Log In</a>
+                {% else %}
+                <a href="/login">Log In</a>
+                <a href="/signup" class="btn-nav-cta">Get Started</a>
+                {% endif %}
+            </div>
+            <button class="mobile-toggle" id="menu-toggle" aria-label="Menu"><i class="fa-solid fa-bars"
+                    id="menu-icon"></i></button>
+        </div>
+        <div class="mobile-menu" id="mobile-menu">
+            <a href="#students" onclick="closeMobile()">For Students</a>
+            <a href="#counsellors" onclick="closeMobile()">For Counsellors</a>
+            <a href="#how-it-works" onclick="closeMobile()">How it Works</a>
+            <a href="/static/manuals/CareStance_User_Manual.pdf" target="_blank">User Manual</a>
+            {% if user %}
+            <a href="/dashboard" onclick="closeMobile()">Dashboard</a>
+            <a href="/logout" onclick="closeMobile()">Log In</a>
+            {% else %}
+            <a href="/login" onclick="closeMobile()">Log In</a>
+            <a href="/signup" class="btn-mobile-cta" onclick="closeMobile()">Get Started Free →</a>
+            {% endif %}
+        </div>
+    </nav>
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-grid">
+                <!-- NO data-aos here: AOS sets opacity:0 until JS loads → delays LCP -->
+                <div class="hero-text-col">
+                    <div class="hero-badge"><i class="fa-regular fa-compass"></i> AI-Powered Clarity</div>
+                    <h1 class="hero-title">Shape a career <span class="text-gradient">you'll love</span> for life.</h1>
+                    <p class="hero-desc">CareStance blends intelligent psychometrics and real human guidance to unlock
+                        your potential. No more guesswork.</p>
+                    <div class="hero-actions" style="display: flex; gap: 1rem; flex-wrap: wrap;">
+                        <a href="#students" class="btn-primary">I'm a Student <i
+                                class="fa-solid fa-arrow-right"></i></a>
+                        <a href="#counsellors" class="btn-secondary">I'm a Counsellor</a>
+                    </div>
+                    <div class="hero-social-proof"
+                        style="margin-top: 2rem; display: flex; gap: 1rem; align-items: center; flex-wrap: wrap;">
+                        <div style="display: flex; gap: 0.3rem;">👩‍🎓👨‍🎓👩‍💻👨‍💻</div>
+                        <span style="color: var(--text-muted);">Trusted by 12,000+ students</span>
+                    </div>
+                </div>
+                <!-- NO data-aos on hero-visual: same reason -->
+                <div class="hero-visual">
+                    <div class="hero-card">
+                        <!-- LCP IMAGE: eager + high priority + local WebP = fast paint -->
+                        <picture>
+                            <source srcset="/static/images/hero.webp" type="image/webp">
+                            <img src="/static/images/hero.webp" alt="Career clarity at a glance" width="800"
+                                height="534" loading="eager" fetchpriority="high" decoding="sync">
+                        </picture>
+                    </div>
+                    <div class="float-chip float-chip-1 glass"><i class="fa-regular fa-lightbulb"
+                            style="color: #d97706;"></i><span><strong>Match score 96%</strong><br>UX Designer</span>
+                    </div>
+                    <div class="float-chip float-chip-2 glass"><i
+                            class="fa-regular fa-calendar"></i><span><strong>Session today</strong><br>with Priya
+                            Sharma</span></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Marquee -->
+    <section class="marquee-section">
+        <div style="overflow:hidden;">
+            <div class="marquee-track">
+                <span class="marquee-item"><i class="fa-regular fa-building"></i> HARVARD</span>
+                <span class="marquee-item"><i class="fa-regular fa-building"></i> STANFORD</span>
+                <span class="marquee-item"><i class="fa-regular fa-building"></i> MIT</span>
+                <span class="marquee-item"><i class="fa-regular fa-building"></i> OXFORD</span>
+                <span class="marquee-item"><i class="fa-regular fa-building"></i> IIT DELHI</span>
+                <span class="marquee-item"><i class="fa-regular fa-building"></i> NUS</span>
+                <span class="marquee-item"><i class="fa-regular fa-building"></i> HARVARD</span>
+                <span class="marquee-item"><i class="fa-regular fa-building"></i> STANFORD</span>
+                <span class="marquee-item"><i class="fa-regular fa-building"></i> MIT</span>
+                <span class="marquee-item"><i class="fa-regular fa-building"></i> OXFORD</span>
+                <span class="marquee-item"><i class="fa-regular fa-building"></i> IIT DELHI</span>
+                <span class="marquee-item"><i class="fa-regular fa-building"></i> NUS</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Students Section with START FOR FREE -->
+    <section id="students" style="padding: 5rem 0;">
+        <div class="container">
+            <div class="text-center" data-aos="fade-up">
+                <div class="hero-badge" style="display: inline-flex;">🎓 For Students</div>
+                <h2 class="hero-title" style="font-size: clamp(1.8rem, 5vw, 2.8rem);">Navigate your future with <span
+                        class="text-gradient">confidence</span></h2>
+                <p class="hero-desc" style="max-width: 600px; margin: 0 auto 1rem;">AI-driven insights + human coaching
+                    = the career you deserve.</p>
+            </div>
+            <div class="bento-grid">
+                <div class="bento-card bento-1" data-aos="fade-up">
+                    <div>
+                        <div class="bento-icon"><i class="fa-regular fa-message"></i></div>
+                        <h3>Psychometric AI Engine</h3>
+                        <p>Deep analysis across 50+ cognitive and emotional dimensions — reveals your natural strengths.
+                        </p>
+                        <div class="free-badge">✨ Free assessment included</div>
+                    </div>
+                    <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&q=80&w=400"
+                        style="border-radius: 1rem; margin-top: 1.5rem; width: 100%; height: auto; max-height: 140px; object-fit: cover;"
+                        alt="Psychometric Analysis" loading="lazy" width="400" height="140">
+                </div>
+                <div class="bento-card bento-2" data-aos="fade-up" data-aos-delay="50">
+                    <div>
+                        <h3>🎥 Video Counselling</h3>
+                        <p>Book 1-on-1 with top experts, HD sessions, instant booking.</p>
+                    </div>
+                    <div
+                        style="background: var(--primary-soft); width: 54px; height: 54px; border-radius: 2rem; display: flex; align-items: center; justify-content: center;">
+                        <i class="fa-solid fa-video" style="color: var(--primary);"></i></div>
+                </div>
+                <div class="bento-card" data-aos="fade-up" data-aos-delay="100">
+                    <div class="stat-number">98%</div>
+                    <div>Accuracy rate</div>
+                    <div class="progress-bar">
+                        <div class="progress-fill"></div>
+                    </div>
+                    <p class="free-badge" style="background: var(--primary);">Verified by 10k+ students</p>
+                </div>
+                <div class="bento-card" data-aos="fade-up" data-aos-delay="150">
+                    <div class="bento-icon" style="background: #fef3c7;"><i class="fa-regular fa-file-pdf"
+                            style="color: #b45309;"></i></div>
+                    <h3>Detailed Roadmap</h3>
+                    <p>Download your 20-page personalized career PDF report.</p>
+                    <a href="/signup" class="btn-outline"
+                        style="margin-top: 1rem; padding: 0.5rem 1rem; font-size: 0.8rem; display: inline-flex;">Start
+                        for Free →</a>
+                </div>
+            </div>
+            <div class="text-center" style="margin-top: 2.5rem;" data-aos="fade-up">
+                <a href="/signup" class="btn-primary"
+                    style="background: var(--gradient-warm); box-shadow: 0 8px 20px rgba(217,119,6,0.2);">✨ Start free
+                    assessment — no credit card needed</a>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Counsellors Section -->
+    <section id="counsellors" class="counsellors-section">
+        <div class="container">
+            <div class="counsellors-grid">
+                <div data-aos="fade-right">
+                    <div class="hero-badge" style="background: #e9e2d4;">👥 For Counsellors</div>
+                    <h2 class="hero-title" style="font-size: clamp(1.8rem, 4vw, 2.4rem);">Grow your practice <br><span
+                            style="color: var(--primary);">seamlessly</span></h2>
+                    <p>All-in-one dashboard: manage bookings, video sessions, earnings and analytics. Reach students
+                        globally.</p>
+                    <ul class="feature-list">
+                        <li><i class="fa-regular fa-circle-check" style="color: var(--secondary);"></i> Global verified
+                            student base</li>
+                        <li><i class="fa-regular fa-circle-check" style="color: var(--secondary);"></i> Automated
+                            calendar & Stripe payouts</li>
+                        <li><i class="fa-regular fa-circle-check" style="color: var(--secondary);"></i> Session
+                            recordings & insights</li>
+                    </ul>
+                    <a href="/signup" class="btn-outline">Apply as Counsellor →</a>
+                </div>
+                <div class="dashboard-card" data-aos="fade-left">
+                    <div class="dashboard-inner">
+                        <div style="display: flex; justify-content: space-between; flex-wrap: wrap;"><span
+                                class="font-display" style="font-weight: 700;">Counsellor Hub</span><span
+                                style="background: var(--primary-soft); padding: 0.2rem 0.7rem; border-radius: 2rem; font-size: 0.7rem;">●
+                                Active</span></div>
+                        <div class="session-card">
+                            <div><strong>Alex Rivera</strong>
+                                <div style="font-size: 0.75rem;">Today 2:00 PM</div>
+                            </div><button class="btn-primary"
+                                style="padding: 0.3rem 1rem; font-size: 0.75rem;">Join</button>
+                        </div>
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin: 1rem 0;">
+                            <div style="background: var(--bg-soft); padding: 1rem; border-radius: 1rem;">
+                                <div>Total earnings</div><strong style="font-size: 1.8rem;">$1,240</strong>
+                            </div>
+                            <div style="background: var(--bg-soft); padding: 1rem; border-radius: 1rem;">
+                                <div>Students helped</div><strong style="font-size: 1.8rem;">48</strong>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- How it works -->
+    <section id="how-it-works" style="padding: 5rem 0;">
+        <div class="container text-center">
+            <div class="hero-badge" style="display: inline-flex;">🔍 The Process</div>
+            <h2 class="hero-title">Three steps to <span class="text-gradient">clarity</span></h2>
+            <div class="steps-grid">
+                <div class="step-card" data-aos="fade-up">
+                    <div class="step-number">01</div>
+                    <div class="bento-icon" style="background: var(--primary-soft);"><i
+                            class="fa-regular fa-pen-to-square"></i></div>
+                    <h3>Take assessment</h3>
+                    <p>20-minute scenario-based evaluation. Zero pressure, pure insight.</p>
+                </div>
+                <div class="step-card" data-aos="fade-up" data-aos-delay="100">
+                    <div class="step-number">02</div>
+                    <div class="bento-icon" style="background: var(--primary-soft);"><i
+                            class="fa-regular fa-chart-line"></i></div>
+                    <h3>AI deep analysis</h3>
+                    <p>Matches 5000+ careers, reveals top 3 paths with confidence score.</p>
+                </div>
+                <div class="step-card" data-aos="fade-up" data-aos-delay="200">
+                    <div class="step-number">03</div>
+                    <div class="bento-icon" style="background: var(--primary-soft);"><i
+                            class="fa-regular fa-calendar-check"></i></div>
+                    <h3>Plan with expert</h3>
+                    <p>Human-led roadmap, actionable milestones & resources.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="faq-section">
+        <div class="container">
+            <div class="text-center">
+                <h2 class="hero-title">Frequently asked</h2>
+                <p>Everything you need to know</p>
+            </div>
+            <div class="faq-list" style="max-width: 720px; margin: 2rem auto;">
+                <div class="faq-item"><button class="faq-trigger" onclick="toggleFaq(this)">Is the assessment free?
+                        <span><i class="fa-solid fa-chevron-down"></i></span></button>
+                    <div class="faq-body">
+                        <div class="faq-body-inner">Yes! The core personality & aptitude assessment is 100% free.
+                            Detailed PDF reports and counselling sessions are optional paid upgrades.</div>
+                    </div>
+                </div>
+                <div class="faq-item"><button class="faq-trigger" onclick="toggleFaq(this)">How do counsellors get paid?
+                        <span><i class="fa-solid fa-chevron-down"></i></span></button>
+                    <div class="faq-body">
+                        <div class="faq-body-inner">Weekly Stripe payouts. CareStance takes only 10% platform fee — you
+                            keep 90%.</div>
+                    </div>
+                </div>
+                <div class="faq-item"><button class="faq-trigger" onclick="toggleFaq(this)">Can working professionals
+                        use this? <span><i class="fa-solid fa-chevron-down"></i></span></button>
+                    <div class="faq-body">
+                        <div class="faq-body-inner">Absolutely! Career pivot module for professionals seeking industry
+                            shifts or growth.</div>
+                    </div>
+                </div>
+                <div class="faq-item"><button class="faq-trigger" onclick="toggleFaq(this)">How accurate is AI? <span><i
+                                class="fa-solid fa-chevron-down"></i></span></button>
+                    <div class="faq-body">
+                        <div class="faq-body-inner">98% validation rate across tracked students over 12 months.
+                            Continuously learning.</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA -->
+    <section style="padding: 3rem 0 5rem;">
+        <div class="container">
+            <div class="cta-card" data-aos="zoom-in">
+                <h2 style="font-size: clamp(1.8rem, 4vw, 2.5rem); font-weight: 800;">Start your journey today</h2>
+                <p style="margin: 1rem auto; max-width: 480px;">Join 50k+ students and find your true calling — no risk,
+                    just progress.</p>
+                <a href="/signup" class="btn-primary"
+                    style="background: white; color: var(--primary); box-shadow: none;">Get started free →</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div>
+                    <div class="footer-logo">
+                        <picture>
+                            <source srcset="/static/images/image.webp" type="image/webp"><img
+                                src="/static/images/image.png" height="32" alt="CareStance Logo" loading="lazy">
+                        </picture><span class="footer-logo-text">CareStance</span>
+                    </div>
+                    <p style="margin: 1rem 0;">AI + human career clarity platform.</p>
+                    <div class="social-links">
+                        <a href="https://www.instagram.com/carestance.in/" target="_blank" rel="noopener"
+                            class="social-btn" title="Follow us on Instagram"><i class="fa-brands fa-instagram"></i></a>
+                        <a href="https://www.linkedin.com/company/carestance" target="_blank" rel="noopener"
+                            class="social-btn" title="Follow us on LinkedIn"><i
+                                class="fa-brands fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                <div>
+                    <div class="footer-col-title">Platform</div>
+                    <ul style="list-style: none;">
+                        <li><a href="#students" style="color:#ccc; text-decoration: none;">Students</a></li>
+                        <li><a href="#counsellors" style="color:#ccc; text-decoration: none;">Counsellors</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <div class="footer-col-title">Company</div>
+                    <ul style="list-style: none;">
+                        <li><a href="/founders" style="color:#ccc; text-decoration: none;">Founders</a></li>
+                        <li><a href="/articles" style="color:#ccc; text-decoration: none;">Articles</a></li>
+                        <li><a href="mailto:contact@carestance.me"
+                                style="color:#ccc; text-decoration: none;">Contact</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <div class="footer-col-title">Legal</div>
+                    <ul style="list-style: none;">
+                        <li><a href="/privacy" style="color:#ccc; text-decoration: none;">Privacy</a></li>
+                        <li><a href="/terms" style="color:#ccc; text-decoration: none;">Terms</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom"
+                style="border-top: 1px solid #333; margin-top: 2rem; padding-top: 1.5rem; text-align: center;">© 2026
+                CareStance — Empower your career.</div>
+        </div>
+    </footer>
+
+    <script>
+        // Load AOS after page is interactive
+        window.addEventListener('load', function () {
+            var s = document.createElement('script');
+            s.src = 'https://unpkg.com/aos@2.3.1/dist/aos.js';
+            s.onload = function () { AOS.init({ once: true, duration: 700 }); };
+            document.head.appendChild(s);
+        });
+        const nav = document.getElementById('main-nav');
+        window.addEventListener('scroll', () => { nav.classList.toggle('scrolled', window.scrollY > 30); });
+        const toggleBtn = document.getElementById('menu-toggle'), mobileMenu = document.getElementById('mobile-menu'), icon = document.getElementById('menu-icon');
+        toggleBtn.addEventListener('click', () => { const open = mobileMenu.classList.toggle('open'); icon.className = open ? 'fa-solid fa-xmark' : 'fa-solid fa-bars'; });
+        window.closeMobile = () => { mobileMenu.classList.remove('open'); if (icon) icon.className = 'fa-solid fa-bars'; };
+        window.toggleFaq = (btn) => {
+            const item = btn.closest('.faq-item');
+            const body = item.querySelector('.faq-body');
+            const isOpen = item.classList.contains('open');
+            document.querySelectorAll('.faq-item').forEach(el => { el.classList.remove('open'); el.querySelector('.faq-body')?.classList.remove('open'); });
+            if (!isOpen) { item.classList.add('open'); body.classList.add('open'); }
+        };
+    </script>
+
+    <!-- AdSense: deferred to bottom -->
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6546135271987768"
+        crossorigin="anonymous"></script>
+</body>
+
+</html>
