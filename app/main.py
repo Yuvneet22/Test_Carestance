@@ -60,8 +60,7 @@ oauth.register(
     }
 )
 
-# Password Reset Serializer
-serializer = URLSafeTimedSerializer(os.getenv("SECRET_KEY", "a_very_secret_key_for_sessions"))
+from .dependencies import templates, serializer, verify_password, get_password_hash, get_current_user
 
 # Razorpay Client
 RAZORPAY_KEY_ID = os.getenv("RAZORPAY_KEY_ID", "rzp_test_your_key_id")
@@ -341,6 +340,10 @@ async def _cleanup_old_sessions_loop():
 from .routes.payments import router as payments_router
 app.include_router(payments_router)
 
+# ─── Include Auth Router ──────────────────────────────────────────────────────
+from .routes.auth import router as auth_router
+app.include_router(auth_router)
+
 # Global Exception Handler for better debugging
 @app.exception_handler(Exception)
 async def global_exception_handler(request: Request, exc: Exception):
@@ -428,36 +431,10 @@ async def check_suspension(request: Request, call_next):
     response = await call_next(request)
     return response
 
-# Mount Static & Templates
-# Mount Static & Templates
+# Mount Static
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 app.mount("/static", StaticFiles(directory=os.path.join(BASE_DIR, "static")), name="static")
-templates = Jinja2Templates(directory=os.path.join(BASE_DIR, "templates"))
 # Re-enabled cache as standard practice
-# pwd_context = CryptContext(schemes=["bcrypt"], deprecated="auto"]) # Removed
-
-def verify_password(plain_password, hashed_password):
-    # Ensure bytes for bcrypt
-    if isinstance(hashed_password, str):
-        hashed_password = hashed_password.encode('utf-8')
-    return bcrypt.checkpw(plain_password.encode('utf-8'), hashed_password)
-
-def get_password_hash(password):
-    return bcrypt.hashpw(password.encode('utf-8'), bcrypt.gensalt()).decode('utf-8')
-
-def get_current_user(request: Request, db: Session = Depends(get_db)):
-    user_id = request.cookies.get("user_id")
-    if not user_id: return None
-    try:
-        # Try fetching from Appwrite first
-        user = get_user_by_id(user_id)
-        if user:
-             return user
-        
-        # Fallback to local SQL if not found in Appwrite
-        uid = int(user_id)
-        return db.query(models.User).options(joinedload(models.User.assessment)).filter(models.User.id == uid).first()
-    except Exception: return None
 
 # Routes
 
@@ -553,258 +530,6 @@ async def create_adsense_test_user(db: Session = Depends(get_db)):
     db.commit()
     return {"message": "AdSense Test User Created Successfully", "email": email, "password": "CareStance2026!"}
 
-@app.get("/signup", response_class=HTMLResponse)
-async def signup_page(request: Request):
-    try:
-        template = templates.get_template("signup.html")
-        content = template.render({"request": request})
-        return HTMLResponse(content=content)
-    except Exception as e:
-        import traceback
-        return HTMLResponse(content=f"Template Error: {e}<br><pre>{traceback.format_exc()}</pre>", status_code=500)
-
-@app.post("/signup")
-async def signup(
-    request: Request,
-    email: str = Form(...),
-    password: str = Form(...),
-    full_name: str = Form(...),
-    contact_number: str = Form(...),
-    role: str = Form("student"),
-    db: Session = Depends(get_db)
-):
-    # 1. Check existing user local
-    user = db.query(models.User).filter(models.User.email == email).first()
-    if user:
-        return templates.TemplateResponse(request=request, name="signup.html", context={"error": "Email already exists"})
-    
-    try:
-        # 2. Create User in Appwrite Auth
-        user_id = str(uuid.uuid4())[:20] # Appwrite ID limit
-        try:
-            appwrite_user = account.create(
-                user_id=user_id,
-                email=email,
-                password=password,
-                name=full_name
-            )
-        except Exception as ae:
-            print(f"Appwrite Signup Error: {ae}")
-            return templates.TemplateResponse(request=request, name="signup.html", context={"error": f"Appwrite error: {ae}"})
-
-        # 3. Create User in Local DB (Sync for transition)
-        hashed_pw = get_password_hash(password)
-        new_user = models.User(id=None, email=email, hashed_password=hashed_pw, full_name=full_name, contact_number=contact_number, role=role)
-        db.add(new_user)
-        db.flush()
-        
-        # 4. Create User Metadata in Appwrite DB
-        try:
-            databases.create_document(
-                database_id=DB_ID,
-                collection_id=COLLECTIONS["users"],
-                document_id=user_id,
-                data={
-                    "email": email,
-                    "full_name": full_name,
-                    "contact_number": contact_number,
-                    "role": role,
-                    "local_id": new_user.id
-                }
-            )
-        except Exception as de:
-            print(f"Appwrite DB Error: {de}")
-            # Non-critical for now as we have local DB, but should be logged
-
-        # Create Counsellor Profile
-        if role == "counsellor":
-            c_profile = models.CounsellorProfile(user_id=new_user.id)
-            db.add(c_profile)
-        
-        db.commit()
-    except Exception as e:
-        print(f"Signup error: {e}")
-        db.rollback()
-        return templates.TemplateResponse(request=request, name="signup.html", context={"error": "An error occurred during signup. Please try again."})
-    
-    return RedirectResponse(url="/login?message=Account created with Appwrite! Please login.", status_code=status.HTTP_302_FOUND)
-
-@app.get("/login", response_class=HTMLResponse)
-async def login_page(request: Request):
-    try:
-        template = templates.get_template("login.html")
-        content = template.render({"request": request})
-        return HTMLResponse(content=content)
-    except Exception as e:
-        import traceback
-        return HTMLResponse(content=f"Template Error: {e}<br><pre>{traceback.format_exc()}</pre>", status_code=500)
-
-@app.post("/login")
-async def login(
-    request: Request,
-    email: str = Form(...),
-    password: str = Form(...),
-    db: Session = Depends(get_db)
-):
-    # 1. Try Appwrite Login first
-    appwrite_user = None
-    try:
-        session = account.create_email_password_session(email, password)
-        appwrite_user = get_user_by_email(email)
-        print(f"Appwrite Login Success: {email}")
-    except Exception as ae:
-        print(f"Appwrite Login Failed: {ae}")
-    
-    # 2. Local verify (for transition/legacy fallback)
-    user = db.query(models.User).filter(models.User.email == email).first()
-    
-    # If not in Appwrite and not local, error
-    if not appwrite_user and (not user or not verify_password(password, user.hashed_password)):
-         return templates.TemplateResponse(request=request, name="login.html", context={"error": "Invalid credentials"})
-    
-    # Use Appwrite user as primary if available
-    effective_user = appwrite_user if appwrite_user else user
-    
-    try:
-        # 2. Create Appwrite Session (Server-side)
-        # Note: In a production app, you might want to handle sessions differently
-        # but for now, we ensure the user exists and can authenticate in Appwrite.
-        try:
-            # We don't necessarily need to store the session on the server for every request
-            # if we use local sessions, but we should verify the user can log in to Appwrite.
-            session = account.create_email_password_session(email, password)
-            print(f"Appwrite Session Created: {session['$id']}")
-        except Exception as ae:
-            print(f"Appwrite Login Error: {ae}")
-            # If user exists locally but not in Appwrite (e.g. legacy user), we might need to sync them
-            # For now, we'll just log it.
-    except Exception as e:
-        print(f"Login/Appwrite error: {e}")
-
-    # Pre-populate suspension cache
-    user_cache.set_user_status(effective_user.id, {"is_suspended": getattr(effective_user, 'is_suspended', False)})
-    
-    response = RedirectResponse(url="/dashboard", status_code=status.HTTP_302_FOUND)
-    # 30 day persistent session
-    response.set_cookie(
-        key="user_id", 
-        value=str(effective_user.id), 
-        max_age=30 * 24 * 60 * 60,
-        httponly=True,
-        samesite="lax"
-    )
-    return response
-
-@app.get("/logout")
-async def logout(response: Response):
-    response = RedirectResponse(url="/login", status_code=status.HTTP_302_FOUND)
-    response.delete_cookie("user_id")
-    return response
-
-@app.get("/forgot-password", response_class=HTMLResponse)
-async def forgot_password_page(request: Request):
-    try:
-        template = templates.get_template("forgot_password.html")
-        content = template.render({"request": request})
-        return HTMLResponse(content=content)
-    except Exception as e:
-        import traceback
-        return HTMLResponse(content=f"Template Error: {e}<br><pre>{traceback.format_exc()}</pre>", status_code=500)
-
-@app.post("/forgot-password")
-async def forgot_password(
-    request: Request,
-    background_tasks: BackgroundTasks,
-    email: str = Form(...),
-    db: Session = Depends(get_db)
-):
-    user = db.query(models.User).filter(models.User.email == email).first()
-    if user:
-        token = serializer.dumps(email, salt="password-reset-salt")
-        reset_link = f"{request.base_url}reset-password/{token}"
-        
-        # Send Email
-        background_tasks.add_task(
-            send_email,
-            email,
-            "Reset Your CareStance Password 🔒",
-            get_reset_password_template(user.full_name, reset_link)
-        )
-    
-    # Always show success message for security (don't reveal if email exists)
-    try:
-        template = templates.get_template("forgot_password.html")
-        content = template.render({
-            "request": request, 
-            "message": "If an account exists with that email, a reset link has been sent."
-        })
-        return HTMLResponse(content=content)
-    except Exception as e:
-        import traceback
-        return HTMLResponse(content=f"Template Error: {e}<br><pre>{traceback.format_exc()}</pre>", status_code=500)
-
-@app.get("/reset-password/{token}", response_class=HTMLResponse)
-async def reset_password_page(request: Request, token: str):
-    try:
-        # Token valid for 1 hour (3600 seconds)
-        email = serializer.loads(token, salt="password-reset-salt", max_age=3600)
-    except Exception:
-        try:
-            template = templates.get_template("forgot_password.html")
-            content = template.render({
-                "request": request, 
-                "error": "The reset link is invalid or has expired."
-            })
-            return HTMLResponse(content=content)
-        except Exception as e:
-            import traceback
-            return HTMLResponse(content=f"Template Error: {e}<br><pre>{traceback.format_exc()}</pre>", status_code=500)
-    
-    try:
-        template = templates.get_template("reset_password.html")
-        content = template.render({"request": request, "token": token})
-        return HTMLResponse(content=content)
-    except Exception as e:
-        import traceback
-        return HTMLResponse(content=f"Template Error: {e}<br><pre>{traceback.format_exc()}</pre>", status_code=500)
-
-@app.post("/reset-password/{token}")
-async def reset_password(
-    request: Request,
-    token: str,
-    password: str = Form(...),
-    confirm_password: str = Form(...),
-    db: Session = Depends(get_db)
-):
-    try:
-        email = serializer.loads(token, salt="password-reset-salt", max_age=3600)
-    except Exception:
-         return templates.TemplateResponse(request=request, name="forgot_password.html", context={
-            "error": "The reset link is invalid or has expired."
-        })
-    
-    if password != confirm_password:
-        return templates.TemplateResponse(request=request, name="reset_password.html", context={
-            "token": token, 
-            "error": "Passwords do not match"
-        })
-    
-    user = db.query(models.User).filter(models.User.email == email).first()
-    if not user:
-        raise HTTPException(status_code=404, detail="User not found")
-    
-    try:
-        user.hashed_password = get_password_hash(password)
-        db.commit()
-    except Exception as e:
-        print(f"Password reset error: {e}")
-        db.rollback()
-        return templates.TemplateResponse(request=request, name="reset_password.html", context={
-            "token": token, 
-            "error": "Failed to update password. Please try again."
-        })
-    
-    return RedirectResponse(url="/login?message=Password updated successfully", status_code=status.HTTP_302_FOUND)
 
 @app.get("/login/google")
 async def login_google(request: Request):
